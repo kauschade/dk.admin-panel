@@ -1,0 +1,28 @@
+{
+  "name": "@dk/commercial-api",
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "bun run --watch src/main.ts",
+    "start": "bun run src/main.ts",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "bun run src/db/migrate.ts",
+    "db:seed": "bun run src/db/seed.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@dk/auth": "workspace:*",
+    "@dk/config": "workspace:*",
+    "@dk/contracts": "workspace:*",
+    "@dk/db-core": "workspace:*",
+    "@dk/errors": "workspace:*",
+    "@dk/logger": "workspace:*",
+    "@dk/service-kit": "workspace:*",
+    "drizzle-orm": "^0.38.3",
+    "elysia": "^1.2.10",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "drizzle-kit": "^0.30.1"
+  }
+}

@@ -1,0 +1,14 @@
+node_modules/
+dist/
+build/
+*.log
+.env
+.env.local
+*.sqlite
+*.sqlite-journal
+*.db
+*.db-journal
+data/
+uploads/
+.DS_Store
+apps/web/dist/

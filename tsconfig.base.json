@@ -1,0 +1,28 @@
+{
+  "compilerOptions": {
+    "target": "ESNext",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "moduleDetection": "force",
+    "allowImportingTsExtensions": true,
+    "verbatimModuleSyntax": true,
+    "noEmit": true,
+    "strict": true,
+    "skipLibCheck": true,
+    "esModuleInterop": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "forceConsistentCasingInFileNames": true,
+    "types": ["bun-types"],
+    "baseUrl": ".",
+    "paths": {
+      "@dk/contracts": ["packages/contracts/src/index.ts"],
+      "@dk/contracts/*": ["packages/contracts/src/*"],
+      "@dk/auth": ["packages/auth/src/index.ts"],
+      "@dk/config": ["packages/config/src/index.ts"],
+      "@dk/logger": ["packages/logger/src/index.ts"],
+      "@dk/errors": ["packages/errors/src/index.ts"],
+      "@dk/db-core": ["packages/db-core/src/index.ts"]
+    }
+  }
+}

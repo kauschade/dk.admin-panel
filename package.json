@@ -1,0 +1,28 @@
+{
+  "name": "dk-ecommerce-platform",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "db:generate": "bun run --filter '*' db:generate",
+    "db:migrate": "bun run --filter './apps/commercial-api' db:migrate && bun run --filter './apps/platform-api' db:migrate && bun run --filter './apps/gateway' db:migrate",
+    "db:seed": "bun run --filter './apps/commercial-api' db:seed && bun run --filter './apps/platform-api' db:seed",
+    "setup": "bun install && bun run db:migrate && bun run db:seed",
+    "dev:gateway": "bun run --filter './apps/gateway' dev",
+    "dev:platform": "bun run --filter './apps/platform-api' dev",
+    "dev:commercial": "bun run --filter './apps/commercial-api' dev",
+    "dev:web": "bun run --filter './apps/web' dev",
+    "dev": "concurrently -n commercial,platform,gateway,web -c blue,green,magenta,yellow \"bun run dev:commercial\" \"bun run dev:platform\" \"bun run dev:gateway\" \"bun run dev:web\"",
+    "typecheck": "bun run --filter '*' typecheck"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "better-sqlite3": "^12.11.1",
+    "concurrently": "^9.1.0",
+    "typescript": "^5.7.0"
+  }
+}
